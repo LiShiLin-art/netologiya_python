@@ -12,8 +12,10 @@ class Student :
                       Lecturer) and course in self.courses_in_progress and course in lecturer.courses_attached :
             if course in lecturer.grades :
                 lecturer.grades[course] += [grade]
+                return 'Оценка добавлена'
             else :
                 lecturer.grades[course] = [grade]
+                return 'Оценка добавлена'
         else :
             return 'Ошибка'
     def __str__(self) :
@@ -74,8 +76,10 @@ class Reviewer(Mentor) :
         if isinstance(student, Student) and course in self.courses_attached and course in student.courses_in_progress :
             if course in student.grades :
                 student.grades[course] += [grade]
+                return 'Оценки обновлены'
             else :
                 student.grades[course] = [grade]
+                return 'Оценки обновлены'
         else :
             return 'Ошибка'
 
@@ -129,3 +133,27 @@ print(student1<student2)
 #Реализованы 2 функции:
 #Подсчет средней оценки студентов по курсу.
 #Подсчет средней оценки лекторов по курсу.
+
+def avg_students_score(course_name: str,students_list) -> str:
+    avg = 0
+    count = 0
+    for student in students_list :
+        if course_name in student.grades :
+            avg+=sum(student.grades[course_name])/len(student.grades[course_name])
+            count+=1
+    return f'Средний балл студентов за курс {course_name} : '+str(avg/count)
+
+all_students=[student1,student2] #Список всех учеников
+print(avg_students_score('Физиология',all_students))
+
+def avg_lecturers_score(course_name: str,lecturers_list) -> str:
+    avg = 0
+    count = 0
+    for lecturer in lecturers_list :
+        if course_name in lecturer.grades :
+            avg+=sum(lecturer.grades[course_name])/len(lecturer.grades[course_name])
+            count+=1
+    return f'Средняя оценка лекторов за {course_name} : '+str(avg/count)
+
+all_lecturers=[lecturer1,lecturer2] #Список всех учеников
+print(avg_lecturers_score('Python',all_lecturers))
