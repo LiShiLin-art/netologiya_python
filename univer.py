@@ -104,21 +104,23 @@ reviewer2.courses_attached += ['Зоология', 'Физиология']
 student1.rate_lecture(lecturer1, 'Python', 7)
 student1.rate_lecture(lecturer1, 'Python', 8)
 student1.rate_lecture(lecturer1, 'C++', 9)
-student1.rate_lecture(lecturer2, 'Java', 7)
+print(student1.rate_lecture(lecturer2, 'Java', 7))
 student2.rate_lecture(lecturer2, 'Физиология', 7)
 student2.rate_lecture(lecturer2, 'Химия', 8)
 student2.rate_lecture(lecturer2, 'Химия', 10)
-student2.rate_lecture(reviewer1, 'Python', 6)
+print(student2.rate_lecture(reviewer1, 'Python', 6))
 
 reviewer1.rate_hw(student1,'Python',3)
 reviewer1.rate_hw(student1,'C++',5)
 reviewer1.rate_hw(student1,'Java',4)
 reviewer1.rate_hw(student1,'Python',5)
+print(reviewer1.rate_hw(student1,'Химия',5))
+
 
 reviewer2.rate_hw(student2,'Химия',5)
 reviewer2.rate_hw(student2,'Физиология',5)
-reviewer2.rate_hw(student2,'Java',2)
-reviewer2.rate_hw(student2,'Python',3)
+print(reviewer2.rate_hw(student2,'Java',2))
+print(reviewer2.rate_hw(student2,'Python',3))
 
 print(lecturer1)
 print(lecturer2)
